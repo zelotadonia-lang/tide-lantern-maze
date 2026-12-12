@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Lantern — Flooded Night Market Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <section id="stage">
+    <canvas id="board" width="980" height="660" aria-label="Maze board"></canvas>
+    <div id="overlay">
+      <p id="overlay-kicker">The tide is coming into the night market</p>
+      <h1 id="overlay-title">Tide Lantern</h1>
+      <p id="overlay-sub">Flooded Night Market Maze</p>
+      <p id="overlay-body">You keep the last lantern lit. Cross three flooded market districts, pocket every brass key, and reach the tide gate before the water does. Chalk marks a dead end. Lamp oil buys a glimpse of the route.</p>
+      <div id="overlay-stats"></div>
+      <button id="overlay-button" type="button">Light the lantern</button>
+      <p id="overlay-keys">Arrows or WASD to walk &middot; click a lane to head there &middot; C chalk &middot; H hint &middot; R restart</p>
+    </div>
+  </section>
+  <aside id="panel">
+    <header>
+      <h2>Tide Lantern</h2>
+      <p id="district-name">District 1 of 3 &middot; Lantern Row</p>
+    </header>
+    <div id="stats">
+      <div class="stat"><span class="stat-label">Tide in</span><strong id="stat-time">1:30</strong></div>
+      <div class="stat"><span class="stat-label">Steps</span><strong id="stat-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">Brass keys</span><strong id="stat-keys">0 / 2</strong></div>
+      <div class="stat"><span class="stat-label">Map drawn</span><strong id="stat-map">0%</strong></div>
+    </div>
+    <figure id="map-wrap">
+      <canvas id="minimap" width="300" height="210" aria-label="Map that fills as you explore"></canvas>
+      <figcaption>Your chalk map fills as you walk. Gold is the tide gate.</figcaption>
+    </figure>
+    <p id="message" role="status">Find the brass keys, then the gold tide gate.</p>
+    <div id="tools">
+      <button id="tool-chalk" type="button">Chalk mark <span id="chalk-count">6</span></button>
+      <button id="tool-hint" type="button">Burn oil: show route <span id="hint-count">3</span></button>
+      <button id="tool-restart" type="button">Restart district</button>
+      <button id="tool-sound" type="button">Sound on</button>
+    </div>
+    <label id="difficulty-row">Water speed
+      <select id="difficulty">
+        <option value="stroll">Slow tide</option>
+        <option value="lantern" selected>Market tide</option>
+        <option value="flood">Flood tide</option>
+      </select>
+    </label>
+    <nav id="dpad" aria-label="Touch controls">
+      <button data-dir="up" type="button" aria-label="Walk up">&#9650;</button>
+      <button data-dir="left" type="button" aria-label="Walk left">&#9664;</button>
+      <button data-dir="down" type="button" aria-label="Walk down">&#9660;</button>
+      <button data-dir="right" type="button" aria-label="Walk right">&#9654;</button>
+    </nav>
+    <p id="help">Walk with arrows, WASD, a click, a swipe, or the pads. A wrong turn costs tide time, so mark it with chalk and move on.</p>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
